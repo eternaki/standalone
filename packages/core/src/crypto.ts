@@ -6,17 +6,17 @@ function bufToHex(buffer: ArrayBuffer): string {
     .join('');
 }
 
-function hexToBuf(hex: string): Uint8Array {
+function hexToBuf(hex: string): ArrayBuffer {
   const bytes = new Uint8Array(hex.length / 2);
   for (let i = 0; i < hex.length; i += 2) {
     bytes[i / 2] = parseInt(hex.substring(i, i + 2), 16);
   }
-  return bytes;
+  return bytes.buffer as ArrayBuffer;
 }
 
 async function deriveKey(
   password: string,
-  salt: Uint8Array,
+  salt: ArrayBuffer,
   usage: KeyUsage[],
 ): Promise<CryptoKey> {
   const keyMaterial = await crypto.subtle.importKey(
@@ -42,7 +42,7 @@ export async function encrypt(
 ): Promise<EncryptedData> {
   const salt = crypto.getRandomValues(new Uint8Array(16));
   const iv = crypto.getRandomValues(new Uint8Array(12));
-  const key = await deriveKey(password, salt, ['encrypt']);
+  const key = await deriveKey(password, salt.buffer as ArrayBuffer, ['encrypt']);
 
   const ciphertext = await crypto.subtle.encrypt(
     { name: 'AES-GCM', iv },
@@ -52,8 +52,8 @@ export async function encrypt(
 
   return {
     encrypted: bufToHex(ciphertext),
-    iv: bufToHex(iv),
-    salt: bufToHex(salt),
+    iv: bufToHex(iv.buffer as ArrayBuffer),
+    salt: bufToHex(salt.buffer as ArrayBuffer),
   };
 }
 
