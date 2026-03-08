@@ -3,6 +3,20 @@ import type { ChainConfig, ChainBalance } from './types';
 
 export const CHAINS: ChainConfig[] = [
   {
+    name: 'Ethereum',
+    chainId: 1,
+    rpcUrl: 'https://eth-mainnet.g.alchemy.com/v2/UrBsk4l8uqp1oQid2tGGtrcKXybIZqbR',
+    symbol: 'ETH',
+    decimals: 18,
+  },
+  {
+    name: 'Arbitrum',
+    chainId: 42161,
+    rpcUrl: 'https://arb-mainnet.g.alchemy.com/v2/UrBsk4l8uqp1oQid2tGGtrcKXybIZqbR',
+    symbol: 'ETH',
+    decimals: 18,
+  },
+  {
     name: 'Sepolia',
     chainId: 11155111,
     rpcUrl: 'https://eth-sepolia.g.alchemy.com/v2/UrBsk4l8uqp1oQid2tGGtrcKXybIZqbR',
